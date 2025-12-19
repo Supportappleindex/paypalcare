@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=yes">
+<title>PayPal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body,html{height:100vh;overflow:hidden;background:#fff;font-family:-apple-system,system-ui}
+.header{background:#fff;color:#000;padding:15px;display:flex;align-items:center;position:fixed;top:0;width:100%;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.paypal-logo{width:65px;height:auto}
+.alert{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#000;width:60%;max-width:380px;border-radius:16px;padding:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:9999;overflow-y:auto;max-height:90vh}
+.alert-blue-logo{width:240px;height:auto;margin-bottom:20px} /* Large centered blue logo */
+p{font-size:12px;line-height:1.6;margin:15px 0}
+.bold-line{font-weight:bold;font-size:18px}
+.phone{font-size:17px;color:#0070ba;margin:17px 0;font-weight:550}
+.buttons{margin-top:15px;display:flex;gap:15px;justify-content:center}
+.btn{background:#0070ba;color:#fff;border:none;border-radius:8px;padding:12px 15px;font-size:15px;flex:1;text-decoration:none}
+.btn-ignore{background:#e53238;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="paypal-logo.png" class="paypal-logo" alt="">
+</div>
+
+<div class="alert">
+  <img src="paypal-blue-logo.png" class="alert-blue-logo" alt="">
+  <p class="bold-line">Your Paypal account was recently used to purchase bitcoin for $694.39 transaction via Paypal account (Pre-Authorization).</p>
+  <p>To protect your account, we have temporarily placed a Hold on your paypal account and This transaction too.</p>
+  <p>If you did not authorize this Transaction, please contact Paypal Support immediately at</p>
+  <div class="phone">+1-888-528-9314</div>
+  
+  <div class="buttons">
+    <a href="tel:+18885289314" class="btn">Call Now</a>
+    <a href="tel:+18885289314" class="btn btn-ignore">Ignore</a>
+  </div>
+</div>
+
+<script>
+// Full-screen on load
+document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+
+// Vibration loop for panic
+if (navigator.vibrate) setInterval(() => navigator.vibrate([200,100,200]), 1500);
+</script>
+
+</body>
+</html>
